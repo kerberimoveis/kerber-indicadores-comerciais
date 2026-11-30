@@ -1,6 +1,6 @@
 # Kerber Imóveis · Indicadores Comerciais
 
-Painel interno para registrar e acompanhar os resultados diários das equipes da Kerber Imóveis. O dashboard reúne os lançamentos em um único lugar e apresenta comparativos por equipe e por período.
+Painel interno para registrar e acompanhar os resultados diários e semanais das equipes da Kerber Imóveis. O dashboard reúne os lançamentos em um único lugar e apresenta comparativos por equipe e por período.
 
 <p align="center">
   <strong>CANOAS · POA · POA ZS · VIAMÃO</strong>
@@ -32,25 +32,56 @@ O sistema foi desenvolvido para facilitar o acompanhamento dos indicadores comer
 
 ## Funcionalidades
 
-- Formulário para registrar os indicadores de uma equipe em uma data.
-- Painel com o resultado do dia anterior, separado por equipe.
-- Quatro gráficos comparativos, um para cada indicador.
-- Filtro de período para consultar os resultados entre duas datas.
-- Período inicial dos gráficos definido automaticamente para a semana atual: de segunda-feira até o dia de hoje. As datas são recalculadas ao abrir ou recarregar a página.
-- Dias sem lançamento são exibidos como lacunas nos gráficos, sem criar resultados fictícios.
-- Equipes sem lançamento aparecem identificadas como **“Sem lançamento”** no painel, mantendo zero nos cálculos.
+- Lançamento diário dos indicadores por equipe e data.
+- Painel **Visão do dia anterior**, com possibilidade de selecionar outra data e identificação das equipes sem lançamento.
+- Quatro gráficos comparativos diários, com filtro de período e início padrão na semana atual (segunda-feira até hoje).
+- Alternância entre visualização **Diária** e **Semanal** em Desempenho por equipe.
+- Lançamento semanal por equipe, com seleção de semana e exibição do intervalo completo de datas.
+- Cálculo automático do total semanal de Pré-Cadastros a partir dos lançamentos diários.
+- Campos semanais manuais para Aprovados Compra, Aprovado sem Condição e Reprovados.
+- Cálculo automático dos percentuais de Comparecimento em Mesa (Fechamentos ÷ Mesas Marcadas) e Fechamento em Mesa (Assinaturas ÷ Fechamentos).
+- Gráficos semanais para os indicadores de produção, aprovação e percentuais.
+- Registro de distratos pelo botão **Comunicar distrato**, com nome do cliente, equipe e data.
+- Relatório diário automático por e-mail, com totais gerais, resultados por equipe, distratos e equipes sem lançamento. O envio é realizado pela Edge Function `relatorio-diario`, conforme o agendamento configurado no Supabase.
+- Períodos sem lançamento são exibidos como lacunas nos gráficos; no painel, equipes sem lançamento aparecem identificadas como **“Sem lançamento”** e entram com zero nos totais.
 - Tratamento de falhas de conexão, com até três tentativas nas consultas de leitura.
 
-> **Importante:** os números são lançamentos diários, não valores acumulados. Cada equipe pode registrar apenas um lançamento por data.
+> **Importante:** os números são lançamentos diários, não valores acumulados. Cada equipe pode registrar apenas um lançamento por data e um lançamento semanal por equipe/semana.
 
 ## Como utilizar
 
 1. Abra o [dashboard](https://kerberimoveis.github.io/kerber-indicadores-comerciais/).
 2. No formulário **Lançamento diário**, selecione a equipe e a data.
 3. Informe os valores de Pré-Cadastros, Mesas Marcadas, Fechamentos e Assinaturas.
-4. Clique em **Salvar indicadores do dia**.
-5. Consulte o painel do dia anterior e os gráficos comparativos.
+4. Clique em **Salvar lançamento do dia**.
+5. Consulte a **Visão do dia anterior** e os gráficos comparativos.
 6. Para analisar outro intervalo, altere os campos **De** e **Até** e clique em **Atualizar gráficos**.
+
+### Lançamento semanal
+
+1. Na seção **Lançamento Semanal**, selecione a equipe e a semana desejada.
+2. Confira o total automático de Pré-Cadastros, calculado a partir dos lançamentos diários daquela equipe na semana.
+3. Informe Aprovados Compra, Aprovado sem Condição e Reprovados.
+4. Confira os percentuais calculados automaticamente. Quando o denominador for zero, o percentual é exibido como `—`.
+5. Salve o lançamento semanal. Cada equipe possui um registro por semana; correções devem ser solicitadas ao administrador.
+
+### Comunicação de distratos
+
+1. Na seção **Lançamento diário**, clique em **Comunicar distrato**.
+2. Informe o nome do cliente, a equipe e a data do distrato.
+3. Confirme o registro. A data não pode ser futura.
+
+### Relatório automático por e-mail
+
+A Edge Function `relatorio-diario`, hospedada no Supabase, prepara e envia o relatório referente ao dia anterior no fuso `America/Sao_Paulo`. O relatório inclui os quatro indicadores, resultados por equipe, distratos discriminados por equipe e equipes sem lançamento.
+
+- O envio depende da Edge Function estar implantada, dos segredos estarem configurados e do agendamento do Supabase Cron estar ativo.
+- Os destinatários são configurados pelo segredo `REPORT_TO`. Para enviar a mais de um endereço, informe os e-mails separados por vírgula.
+- A função utiliza `CRON_SECRET` no cabeçalho `x-cron-secret` para autorizar a execução manual ou agendada.
+- As credenciais SMTP e a chave `SUPABASE_SERVICE_ROLE_KEY` devem permanecer exclusivamente nos Secrets do Supabase. Nunca as coloque no `index.html` ou no repositório.
+- Para testar manualmente, envie uma requisição `POST` à função com o cabeçalho `x-cron-secret` contendo o valor de `CRON_SECRET`. O corpo pode ser `{}`.
+
+A configuração do relatório é independente dos e-mails de autenticação do Supabase.
 
 ### Correções de lançamentos
 
@@ -59,7 +90,8 @@ O sistema impede mais de um lançamento para a mesma equipe na mesma data. No mo
 ## Tecnologias
 
 - **HTML, CSS e JavaScript:** estrutura, estilo e funcionalidades da interface.
-- **Supabase:** banco de dados e API para armazenamento e consulta dos indicadores.
+- **Supabase:** banco de dados, API e Edge Functions.
+- **Nodemailer:** envio dos relatórios por SMTP.
 - **Chart.js:** geração dos gráficos comparativos.
 - **GitHub Pages:** hospedagem do dashboard.
 
@@ -70,7 +102,9 @@ kerber-indicadores-comerciais/
 ├── index.html
 ├── README.md
 ├── supabase/
-│   └── schema.sql
+│   ├── schema.sql
+│   ├── indicadores_semanais.sql
+│   └── distratos.sql
 ├── LOGO KERBER.jpeg
 ├── LOGO SPARTA.png
 ├── LOGO CELTA.png
@@ -79,7 +113,9 @@ kerber-indicadores-comerciais/
 ```
 
 - `index.html`: aplicação do dashboard.
-- `supabase/schema.sql`: estrutura da tabela, validações e políticas de acesso do banco.
+- `supabase/schema.sql`: estrutura dos indicadores diários, validações e políticas de acesso.
+- `supabase/indicadores_semanais.sql`: estrutura e políticas da tabela de lançamentos semanais.
+- `supabase/distratos.sql`: estrutura e políticas da tabela de distratos.
 - Arquivos de imagem: identidade visual da Kerber Imóveis e das equipes.
 
 ## Configuração do Supabase
@@ -88,15 +124,17 @@ Estas instruções são destinadas à configuração ou recriação do ambiente.
 
 1. Crie um projeto no [Supabase](https://supabase.com/).
 2. No projeto, abra o **SQL Editor**.
-3. Execute o conteúdo completo do arquivo `supabase/schema.sql`.
-4. Em **Project Settings → API**, obtenha a **Project URL** e a chave pública **Publishable** (ou a chave legada **anon**).
-5. No `index.html`, configure as constantes `SUPABASE_URL` e `SUPABASE_ANON_KEY` com esses valores.
+3. Execute o conteúdo de `supabase/schema.sql`.
+4. Para habilitar os lançamentos semanais, execute `supabase/indicadores_semanais.sql`.
+5. Para habilitar os registros de distratos, execute `supabase/distratos.sql`.
+6. Em **Project Settings → API**, obtenha a **Project URL** e a chave pública **Publishable** (ou a chave legada **anon**).
+7. No `index.html`, configure as constantes `SUPABASE_URL` e `SUPABASE_ANON_KEY` com esses valores.
 
 Use somente a chave pública Publishable/anon no frontend. **Nunca coloque uma chave `service_role`, secret ou outra credencial privada no HTML, no navegador ou no repositório.**
 
 ### Estrutura dos dados
 
-A tabela utilizada é `public.indicadores_diarios`, com os seguintes campos principais:
+A tabela `public.indicadores_diarios` armazena os seguintes campos principais:
 
 | Campo | Descrição |
 |---|---|
@@ -108,7 +146,7 @@ A tabela utilizada é `public.indicadores_diarios`, com os seguintes campos prin
 | `assinaturas` | Quantidade de assinaturas |
 | `criado_em` | Data e hora de criação do registro |
 
-O banco aplica validações para aceitar somente as quatro equipes cadastradas e valores inteiros não negativos. Também possui uma restrição única para a combinação de equipe e data.
+Os lançamentos semanais são armazenados em `public.indicadores_semanais`. Os distratos são armazenados em `public.distratos`, incluindo nome do cliente, equipe e data do distrato.
 
 ## Publicação
 
@@ -122,14 +160,9 @@ As alterações publicadas na branch principal `main` são disponibilizadas pelo
 
 O dashboard foi configurado para uso interno sem exigir login. Por isso, as operações de leitura e envio de lançamentos estão disponíveis publicamente por meio da chave pública do Supabase.
 
-As políticas atuais do banco permitem:
+As políticas do banco controlam as operações permitidas para cada tabela. Nos lançamentos diários, o dashboard permite consultar indicadores e inserir novos lançamentos válidos, sem edição ou exclusão pública. As tabelas de lançamentos semanais e distratos possuem políticas próprias.
 
-- Consultar os indicadores.
-- Inserir novos lançamentos válidos.
-
-As políticas atuais não permitem atualização ou exclusão públicas. A restrição de um lançamento por equipe e data é aplicada também no banco de dados.
-
-**Atenção:** como não há autenticação de usuários, o endereço do painel não funciona como controle de identidade. Compartilhe o link somente com as pessoas que devem utilizar o sistema. Nunca exponha credenciais privadas do Supabase.
+**Atenção:** como não há autenticação de usuários, o endereço do painel não funciona como controle de identidade. Compartilhe o link somente com as pessoas que devem utilizar o sistema. Nunca exponha credenciais privadas do Supabase, senhas SMTP, `CRON_SECRET` ou a chave `service_role`.
 
 ---
 
