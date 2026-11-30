@@ -52,6 +52,7 @@
         <form id="distratoForm">
           <div class="distrato-fields">
             <div class="field"><label for="distratoName">Nome do cliente</label><input id="distratoName" name="nome" type="text" maxlength="150" autocomplete="name" required placeholder="Digite o nome do cliente"></div>
+            <div class="field"><label for="distratoTeam">Equipe</label><select id="distratoTeam" name="equipe" required><option value="">Selecione a equipe</option><option value="CANOAS">CANOAS</option><option value="POA">POA</option><option value="POA ZS">POA ZS</option><option value="VIAMÃO">VIAMÃO</option></select></div>
             <div class="field"><label for="distratoDate">Data do distrato</label><input id="distratoDate" name="data" type="date" required></div>
           </div>
           <div class="message" id="distratoMessage" role="status"></div>
@@ -361,13 +362,14 @@
     event.preventDefault();
     const button=document.getElementById('submitDistratoBtn');
     const nome=document.getElementById('distratoName').value.trim();
+    const equipe=document.getElementById('distratoTeam').value;
     const data=document.getElementById('distratoDate').value;
     if(!db){showDistratoMessage('A conexão com o Supabase não está disponível.','error');return}
-    if(!nome||!data){showDistratoMessage('Informe o nome do cliente e a data do distrato.','error');return}
+    if(!nome||!equipe||!data){showDistratoMessage('Informe o nome do cliente, a equipe e a data do distrato.','error');return}
     if(data>todayISO){showDistratoMessage('Não é permitido registrar uma data futura.','error');return}
     button.disabled=true;button.textContent='Registrando…';
     try{
-      const {error}=await db.from('distratos').insert({nome,data});
+      const {error}=await db.from('distratos').insert({nome,equipe,data});
       if(error)throw error;
       showDistratoMessage('Distrato registrado com sucesso!','success');
       document.getElementById('distratoForm').reset();
