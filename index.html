@@ -158,7 +158,7 @@
     jan4.setUTCDate(jan4.getUTCDate()-weekday+1+(week-1)*7);
     return jan4.toISOString().slice(0,10);
   }
-  function updateWeeklyWeekLabel(){const value=document.getElementById('weeklyWeek').value;document.getElementById('weeklyWeekLabel').value=value?'Semana '+formatBoardDate(isoWeekStart(value)):'';}
+  function updateWeeklyWeekLabel(){const value=document.getElementById('weeklyWeek').value;const start=isoWeekStart(value);document.getElementById('weeklyWeekLabel').value=value?formatBoardDate(start)+' - '+formatBoardDate(addDaysISO(start,6)):'';}
   function isoWeekValue(date){
     const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
     const weekday=d.getUTCDay()||7;
