@@ -83,7 +83,10 @@ A Edge Function `relatorio-diario`, hospedada no Supabase, prepara e envia o rel
 
 A configuração do relatório é independente dos e-mails de autenticação do Supabase.
 
-O relatório semanal por e-mail será reconstruído em uma etapa separada. A implementação e o agendamento semanal ainda não estão ativos.
+#### Relatório semanal
+
+A Edge Function `relatorio-semanal` consolida os resultados da semana completa anterior, de segunda-feira a domingo, no fuso `America/Sao_Paulo`. O período inclui o domingo inteiro, até 23h59. Por isso, o envio deve ocorrer na segunda-feira às 00h00 (horário de Brasília), correspondente a segunda-feira às 03h00 UTC no Supabase Cron (`0 3 * * 1`). A função utiliza os mesmos Secrets SMTP, de acesso ao Supabase e `CRON_SECRET` do relatório diário. O agendamento só fica ativo depois que a função for implantada no Supabase e o Cron for criado.
+
 
 ### Correções de lançamentos
 
