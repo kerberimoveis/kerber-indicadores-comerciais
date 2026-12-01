@@ -43,6 +43,7 @@ O sistema foi desenvolvido para facilitar o acompanhamento dos indicadores comer
 - Gráficos semanais para os indicadores de produção, aprovação e percentuais.
 - Registro de distratos pelo botão **Comunicar distrato**, com nome do cliente, equipe e data.
 - Relatório diário automático por e-mail, com totais gerais, resultados por equipe, distratos e equipes sem lançamento. O envio é realizado pela Edge Function `relatorio-diario`, conforme o agendamento configurado no Supabase.
+- Modelo de relatório semanal por e-mail, com consolidação dos indicadores diários, lançamentos semanais, percentuais, destaques por equipe, distratos e equipes sem lançamento. A Edge Function `relatorio-semanal` envia a semana completa anterior (segunda-feira a domingo).
 - Períodos sem lançamento são exibidos como lacunas nos gráficos; no painel, equipes sem lançamento aparecem identificadas como **“Sem lançamento”** e entram com zero nos totais.
 - Tratamento de falhas de conexão, com até três tentativas nas consultas de leitura.
 
@@ -82,6 +83,10 @@ A Edge Function `relatorio-diario`, hospedada no Supabase, prepara e envia o rel
 - Para testar manualmente, envie uma requisição `POST` à função com o cabeçalho `x-cron-secret` contendo o valor de `CRON_SECRET`. O corpo pode ser `{}`.
 
 A configuração do relatório é independente dos e-mails de autenticação do Supabase.
+
+#### Relatório semanal
+
+A Edge Function `relatorio-semanal` utiliza os mesmos Secrets SMTP e de acesso ao Supabase do relatório diário. Ela calcula automaticamente a semana anterior completa (segunda-feira a domingo), no fuso `America/Sao_Paulo`, e envia o resumo consolidado, os indicadores semanais por equipe, os percentuais, os destaques, os distratos do período e os lançamentos pendentes. Para habilitar o envio, implante `supabase/functions/relatorio-semanal/index.ts` no Supabase e crie um agendamento próprio no Supabase Cron. A função também pode ser testada manualmente com `POST` e o cabeçalho `x-cron-secret`, da mesma forma que o relatório diário.
 
 ### Correções de lançamentos
 
