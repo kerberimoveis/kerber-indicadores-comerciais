@@ -86,7 +86,7 @@ A configuração do relatório é independente dos e-mails de autenticação do 
 
 #### Relatório semanal
 
-A Edge Function `relatorio-semanal` utiliza os mesmos Secrets SMTP e de acesso ao Supabase do relatório diário. Ela calcula automaticamente a semana anterior completa (segunda-feira a domingo), no fuso `America/Sao_Paulo`, e envia o resumo consolidado, os indicadores semanais por equipe, os percentuais, os destaques, os distratos do período e os lançamentos pendentes. Para habilitar o envio, implante `supabase/functions/relatorio-semanal/index.ts` no Supabase e crie um agendamento próprio no Supabase Cron. A função também pode ser testada manualmente com `POST` e o cabeçalho `x-cron-secret`, da mesma forma que o relatório diário.
+A Edge Function `relatorio-semanal` utiliza os mesmos Secrets SMTP e de acesso ao Supabase do relatório diário. Ela calcula automaticamente a semana anterior completa (segunda-feira a domingo), no fuso `America/Sao_Paulo`, e envia o resumo consolidado, os indicadores semanais por equipe, os percentuais, os destaques, os distratos do período e os lançamentos pendentes. O agendamento desejado é todo domingo às 00:00 (horário de Brasília). Como o Supabase Cron utiliza UTC, o horário correspondente é domingo às 03:00 UTC (`0 3 * * 0`). Para habilitar o envio, implante `supabase/functions/relatorio-semanal/index.ts` no Supabase e crie esse agendamento próprio no Supabase Cron. A função também pode ser testada manualmente com `POST` e o cabeçalho `x-cron-secret`, da mesma forma que o relatório diário.
 
 ### Correções de lançamentos
 
