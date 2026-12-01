@@ -191,7 +191,19 @@ Deno.serve(async (request) => {
     const distratoHtml = distratos.length
       ? `<ul>${distratos.map((item) => `<li><b>${escapeHtml(item.equipe || "Equipe não informada")}</b> — ${escapeHtml(item.nome)} (${brDate(item.data)})</li>`).join("")}</ul>`
       : "<p>Nenhum distrato registrado no período.</p>";
-    const noDaily = rows.filter((row) => row.diasLancados === 0).map((row) => row.equipe);
+    const weekDays: string[] = [];
+    const cursor = new Date(start + "T00:00:00Z");
+    const lastDay = new Date(end + "T00:00:00Z");
+    while (cursor <= lastDay) {
+      weekDays.push(cursor.toISOString().slice(0, 10));
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    const dailyPendingByTeam = TEAMS.map((equipe) => {
+      const missingDays = weekDays.filter((day) =>
+        !daily.some((row) => row.equipe === equipe && row.data === day)
+      );
+      return { equipe, missingDays };
+    });
     const noWeekly = rows.filter((row) => !row.temLancamentoSemanal).map((row) => row.equipe);
     const comparecimentoTotal = percent(totals.fechamentos, totals.mesas);
     const fechamentoTotal = percent(totals.assinaturas, totals.fechamentos);
@@ -229,7 +241,8 @@ Deno.serve(async (request) => {
           <h2 style="font-size:17px;margin-top:24px">Distratos (${distratos.length})</h2>
           ${distratoHtml}
           <h2 style="font-size:17px;margin-top:24px">Lançamentos pendentes</h2>
-          <p><b>Sem lançamento diário:</b> ${noDaily.length ? noDaily.map(escapeHtml).join(", ") : "Todas as equipes lançaram ao menos um dia."}</p>
+          <p><b>Sem lançamento diário — dias pendentes por equipe:</b></p>
+          <ul>${dailyPendingByTeam.map((item) => "<li><b>" + escapeHtml(item.equipe) + ":</b> " + (item.missingDays.length ? item.missingDays.map(brDate).join(", ") : "Nenhum dia pendente.") + "</li>").join("")}</ul>
           <p><b>Sem lançamento semanal:</b> ${noWeekly.length ? noWeekly.map(escapeHtml).join(", ") : "Todas as equipes lançaram os indicadores semanais."}</p>
           <p style="color:#888;font-size:11px;margin-top:28px">Relatório automático do Dashboard Kerber Imóveis.</p>
         </div>
@@ -247,7 +260,8 @@ Deno.serve(async (request) => {
       `Distratos (${distratos.length}):`,
       ...(distratos.length ? distratos.map((item) => `${item.equipe || "Equipe não informada"} — ${item.nome} (${brDate(item.data)})`) : ["Nenhum distrato registrado."]),
       "",
-      "Sem lançamento diário: " + (noDaily.length ? noDaily.join(", ") : "Nenhuma."),
+      "Dias sem lançamento diário por equipe:",
+      ...dailyPendingByTeam.map((item) => item.equipe + ": " + (item.missingDays.length ? item.missingDays.map(brDate).join(", ") : "Nenhum dia pendente.")),
       "Sem lançamento semanal: " + (noWeekly.length ? noWeekly.join(", ") : "Nenhuma."),
     ].join("\n");
 
