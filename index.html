@@ -25,7 +25,8 @@
     .week-picker-wrap{position:relative}.week-picker-wrap #weeklyWeekLabel{width:100%;background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--white);padding:12px 38px 12px 11px;font:500 13px "DM Sans";pointer-events:none}.week-picker-wrap #weeklyWeek{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.week-picker-wrap:after{content:"▦";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:19px;line-height:1;pointer-events:none}.week-picker-wrap:focus-within #weeklyWeekLabel{border-color:var(--gold)}
     .weekly-entry{margin:0 0 25px}.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:end}.weekly-grid input[readonly]{color:var(--gold2);background:#17140e;border-color:#514326}.weekly-grid .field label{min-height:27px;line-height:1.3}
     .toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar .field{min-width:150px}.toolbar button{background:#242424;border:1px solid #414141;color:var(--white);padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:600}.toolbar button:hover{border-color:var(--gold)}.pdf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.pdf-button{background:#242424;border:1px solid #514326;color:var(--gold2);padding:11px 15px;border-radius:8px;cursor:pointer;font:700 12px "DM Sans"}.pdf-button.primary{background:linear-gradient(120deg,#b58b35,#e0c16d);border-color:#d4b65e;color:#17130a}.pdf-button:hover{filter:brightness(1.12)}.pdf-button:disabled{opacity:.55;cursor:wait}
-    .pdf-period-modal{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}.pdf-period-modal[hidden]{display:none}.pdf-period-dialog{width:min(100%,420px);background:#171717;border:1px solid #514326;border-radius:14px;padding:22px;box-shadow:0 20px 60px #0009}.pdf-period-dialog h3{font:700 16px Montserrat;margin:0 0 8px}.pdf-period-dialog p{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 17px}.pdf-period-fields{display:grid;gap:13px}.pdf-period-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:19px}.pdf-period-actions button{border-radius:8px;padding:11px 15px;font:700 12px "DM Sans";cursor:pointer}.pdf-period-cancel{background:#292929;border:1px solid #454545;color:#eee}.pdf-period-confirm{background:linear-gradient(120deg,#b58b35,#e0c16d);border:1px solid #d4b65e;color:#17130a}.pdf-period-confirm:disabled{opacity:.5;cursor:wait}\n    .daily-board{margin:0 0 25px}.board-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.board-head h2{font:700 17px Montserrat;margin:5px 0 0}.board-date-field{min-width:165px}.board-date-controls{display:flex;align-items:center;gap:7px}.board-nav{width:38px;height:39px;display:inline-flex;align-items:center;justify-content:center;background:#171717;border:1px solid #393939;border-radius:8px;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}.board-nav:hover:not(:disabled){background:#292315;border-color:var(--gold)}.board-nav:disabled{opacity:.3;cursor:not-allowed}.board-date{background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--gold2);font:700 12px "DM Sans";padding:10px 11px;cursor:pointer;min-width:145px}.board-date:focus{outline:none;border-color:var(--gold)}.team-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.team-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid #343434;border-radius:14px;padding:17px;min-width:0}.team-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--team-color)}.team-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}.team-logo{width:62px;height:62px;object-fit:contain;flex:0 0 62px;filter:drop-shadow(0 3px 8px #0008)}.team-name{font:800 13px Montserrat;letter-spacing:.5px}.team-kicker{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}.team-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card:nth-child(3) .team-stat:nth-child(1){order:2}.team-card:nth-child(3) .team-stat:nth-child(2){order:1}.team-card:nth-child(3) .team-stat:nth-child(3){order:3}.team-card:nth-child(3) .team-stat:nth-child(4){order:4}.team-stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:9px;padding:10px}.team-stat strong{display:block;font:800 23px Montserrat;color:var(--white);line-height:1.1}.team-stat span{display:block;color:#aaa;font-size:10px;margin-top:5px;line-height:1.25}.team-card.state-loading .team-stats{opacity:.45}.team-card.state-empty{border-style:dashed}.team-card.state-error{border-color:#8b4545}.team-state{display:inline-block;margin:-6px 0 12px;padding:4px 8px;border-radius:5px;background:#ffffff0d;color:#c8c8c8;font-size:10px;font-weight:700;letter-spacing:.2px}.team-card.state-error .team-state{background:#3a1d1d;color:#ffc0c0}.team-card.state-data .team-state{background:#183326;color:#b5f0ca}.board-empty{color:var(--muted);font-size:12px;margin:13px 2px 0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartbox{min-height:330px}.charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.charthead h3{font:700 14px Montserrat;margin:0}.charthead span{color:var(--muted);font-size:11px}.canvaswrap{height:245px;position:relative}
+    .pdf-period-modal{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}.pdf-period-modal[hidden]{display:none}.pdf-period-dialog{width:min(100%,420px);background:#171717;border:1px solid #514326;border-radius:14px;padding:22px;box-shadow:0 20px 60px #0009}.pdf-period-dialog h3{font:700 16px Montserrat;margin:0 0 8px}.pdf-period-dialog p{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 17px}.pdf-period-fields{display:grid;gap:13px}.pdf-period-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:19px}.pdf-period-actions button{border-radius:8px;padding:11px 15px;font:700 12px "DM Sans";cursor:pointer}.pdf-period-cancel{background:#292929;border:1px solid #454545;color:#eee}.pdf-period-confirm{background:linear-gradient(120deg,#b58b35,#e0c16d);border:1px solid #d4b65e;color:#17130a}.pdf-period-confirm:disabled{opacity:.5;cursor:wait}
+    .daily-board{margin:0 0 25px}.board-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.board-head h2{font:700 17px Montserrat;margin:5px 0 0}.board-date-field{min-width:165px}.board-date-controls{display:flex;align-items:center;gap:7px}.board-nav{width:38px;height:39px;display:inline-flex;align-items:center;justify-content:center;background:#171717;border:1px solid #393939;border-radius:8px;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}.board-nav:hover:not(:disabled){background:#292315;border-color:var(--gold)}.board-nav:disabled{opacity:.3;cursor:not-allowed}.board-date{background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--gold2);font:700 12px "DM Sans";padding:10px 11px;cursor:pointer;min-width:145px}.board-date:focus{outline:none;border-color:var(--gold)}.team-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.team-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid #343434;border-radius:14px;padding:17px;min-width:0}.team-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--team-color)}.team-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}.team-logo{width:62px;height:62px;object-fit:contain;flex:0 0 62px;filter:drop-shadow(0 3px 8px #0008)}.team-name{font:800 13px Montserrat;letter-spacing:.5px}.team-kicker{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}.team-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card:nth-child(3) .team-stat:nth-child(1){order:2}.team-card:nth-child(3) .team-stat:nth-child(2){order:1}.team-card:nth-child(3) .team-stat:nth-child(3){order:3}.team-card:nth-child(3) .team-stat:nth-child(4){order:4}.team-stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:9px;padding:10px}.team-stat strong{display:block;font:800 23px Montserrat;color:var(--white);line-height:1.1}.team-stat span{display:block;color:#aaa;font-size:10px;margin-top:5px;line-height:1.25}.team-card.state-loading .team-stats{opacity:.45}.team-card.state-empty{border-style:dashed}.team-card.state-error{border-color:#8b4545}.team-state{display:inline-block;margin:-6px 0 12px;padding:4px 8px;border-radius:5px;background:#ffffff0d;color:#c8c8c8;font-size:10px;font-weight:700;letter-spacing:.2px}.team-card.state-error .team-state{background:#3a1d1d;color:#ffc0c0}.team-card.state-data .team-state{background:#183326;color:#b5f0ca}.board-empty{color:var(--muted);font-size:12px;margin:13px 2px 0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartbox{min-height:330px}.charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.charthead h3{font:700 14px Montserrat;margin:0}.charthead span{color:var(--muted);font-size:11px}.canvaswrap{height:245px;position:relative}
     .home-brand{border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer;flex:0 0 auto}.home-brand:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:8px}.top-nav{flex:1 1 auto;min-width:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:thin}.nav-tab{flex:0 0 auto;background:#171717;border:1px solid #383838;color:#c9c9c9;border-radius:8px;padding:10px 15px;font:600 12px "DM Sans";cursor:pointer;white-space:nowrap}.nav-tab:hover{border-color:var(--gold);color:var(--white)}.nav-tab.active{background:#332a17;border-color:var(--gold);color:var(--gold2)}.page-section[hidden]{display:none!important}@media(max-width:900px){.head{gap:12px}.top-nav{gap:6px}.nav-tab{padding:9px 11px;font-size:11px}.status{display:none}}@media(max-width:650px){.head{padding-left:16px;padding-right:16px;gap:12px}.brand-logo{width:42px;height:42px}.brand strong{font-size:12px}.brand small{font-size:9px;letter-spacing:1px}.top-nav{gap:6px}.nav-tab{padding:9px 10px;font-size:10px}}
     .notice{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.5}.message{display:none;margin-top:13px;padding:11px 13px;border-radius:8px;font-size:13px}.message.show{display:block}.message.error{background:#3a1d1d;color:#ffc0c0}.message.success{background:#183326;color:#b5f0ca}
     .empty{border:1px dashed #444;border-radius:12px;padding:35px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
@@ -252,13 +253,14 @@
     });
   }
   function weekStartISO(value){const date=new Date(value+'T00:00:00Z');const weekday=date.getUTCDay()||7;date.setUTCDate(date.getUTCDate()-weekday+1);return date.toISOString().slice(0,10)}
-  async function loadWeeklyCharts(from,to){
+  async function loadWeeklyCharts(from,to,requestId){
     const firstWeek=weekStartISO(from),lastWeek=weekStartISO(to);
     const dailyEnd=[addDaysISO(lastWeek,6),todayISO].sort()[0];
     const results=await Promise.all([
       queryWithRetry(()=>db.from('indicadores_diarios').select('data,equipe,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').gte('data',firstWeek).lte('data',dailyEnd).order('data',{ascending:true})),
       queryWithRetry(()=>db.from('indicadores_semanais').select('semana_inicio,equipe,aprovados_compra,aprovado_sem_condicao,reprovados').gte('semana_inicio',firstWeek).lte('semana_inicio',lastWeek).order('semana_inicio',{ascending:true}))
     ]);
+    if(requestId!==chartLoadRequestId)return;
     const dailyRows=results[0]||[],weeklyRows=results[1]||[],weeks=[];
     for(let week=firstWeek;week<=lastWeek;week=addDaysISO(week,7))weeks.push(week);
     const aggregate=weeks.map(week=>({week,teams:TEAMS.map(team=>{
@@ -298,6 +300,7 @@
     badge.textContent=label;
   }
   let boardDateManuallyChanged=false;
+  let boardLoadRequestId=0;
   function updateBoardNavigation(){
     const selected=document.getElementById('boardDatePicker').value;
     document.getElementById('boardPrevDay').disabled=!selected;
@@ -314,6 +317,7 @@
     loadDailyBoard();
   }
   async function loadDailyBoard(){
+    const requestId=++boardLoadRequestId;
     const date=document.getElementById('boardDatePicker').value;
     updateBoardNavigation();
     const dateLabel=formatBoardDate(date);
@@ -327,6 +331,7 @@
     if(!db){cards.forEach(card=>setTeamCardState(card,'error','Erro de conexão'));notice.textContent='Supabase indisponível. Verifique a conexão e recarregue a página.';return}
     try{
       const rows=await queryWithRetry(()=>db.from('indicadores_diarios').select('equipe,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').eq('data',date));
+      if(requestId!==boardLoadRequestId)return;
       cards.forEach((card,i)=>{
         const row=rows.find(r=>r.equipe===TEAMS[i]);
         const values=row?[row.pre_cadastros,row.mesas_marcadas,row.fechamentos,row.assinaturas]:[0,0,0,0];
@@ -336,11 +341,20 @@
       const count=TEAMS.filter(team=>rows.some(r=>r.equipe===team)).length;
       notice.textContent=count?`${count} de 4 equipes com lançamento nesta data.`:'Nenhuma equipe realizou lançamento nesta data.';
     }catch(error){
+      if(requestId!==boardLoadRequestId)return;
       cards.forEach(card=>setTeamCardState(card,'error','Erro ao carregar'));
       notice.textContent='Não foi possível carregar o board após 3 tentativas: '+(error.message||'erro desconhecido');
     }
   }
+  let chartLoadRequestId=0;
+  function clearPerformanceCharts(){
+    Object.values(charts).forEach(chart=>chart.destroy());
+    Object.keys(charts).forEach(key=>delete charts[key]);
+    document.getElementById('charts').innerHTML='';
+  }
   async function loadData(){
+    const requestId=++chartLoadRequestId;
+    document.getElementById('chartNotice').textContent='Atualizando gráficos…';
     try{
       if(!db) throw new Error('Supabase indisponível. Verifique a conexão com o banco.');
       if(typeof window.Chart!=='function') throw new Error('A biblioteca Chart.js não foi carregada. Verifique sua conexão e recarregue a página.');
@@ -348,13 +362,17 @@
       if(!from||!to||from>to) throw new Error('Selecione um intervalo de datas válido.');
       if(from>todayISO||to>todayISO) throw new Error('Os gráficos permitem consultar somente datas até hoje.');
       if(document.getElementById('performanceMode').value==='weekly'){
-        await loadWeeklyCharts(from,to);
+        await loadWeeklyCharts(from,to,requestId);
       }else{
         const rows=await queryWithRetry(()=>db.from('indicadores_diarios').select('data,equipe,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').gte('data',from).lte('data',to).order('data',{ascending:true}));
+        if(requestId!==chartLoadRequestId)return;
         renderCharts(rows||[],from,to);
       }
-    }catch(error){document.getElementById('chartNotice').textContent='Não foi possível carregar os gráficos: '+(error.message||'erro desconhecido')}
-    finally{await loadDailyBoard()}
+    }catch(error){
+      if(requestId!==chartLoadRequestId)return;
+      clearPerformanceCharts();
+      document.getElementById('chartNotice').textContent='Não foi possível carregar os gráficos: '+(error.message||'erro desconhecido');
+    }
   }
   document.getElementById('entryForm').addEventListener('submit',async e=>{
     e.preventDefault();
