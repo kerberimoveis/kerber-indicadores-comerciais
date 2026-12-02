@@ -24,6 +24,7 @@
     .weekly-entry{margin:0 0 25px}.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:end}.weekly-grid input[readonly]{color:var(--gold2);background:#17140e;border-color:#514326}.weekly-grid .field label{min-height:27px;line-height:1.3}
     .toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar .field{min-width:150px}.toolbar button{background:#242424;border:1px solid #414141;color:var(--white);padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:600}.toolbar button:hover{border-color:var(--gold)}
     .daily-board{margin:0 0 25px}.board-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.board-head h2{font:700 17px Montserrat;margin:5px 0 0}.board-date-field{min-width:165px}.board-date-controls{display:flex;align-items:center;gap:7px}.board-nav{width:38px;height:39px;display:inline-flex;align-items:center;justify-content:center;background:#171717;border:1px solid #393939;border-radius:8px;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}.board-nav:hover:not(:disabled){background:#292315;border-color:var(--gold)}.board-nav:disabled{opacity:.3;cursor:not-allowed}.board-date{background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--gold2);font:700 12px "DM Sans";padding:10px 11px;cursor:pointer;min-width:145px}.board-date:focus{outline:none;border-color:var(--gold)}.team-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.team-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid #343434;border-radius:14px;padding:17px;min-width:0}.team-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--team-color)}.team-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}.team-logo{width:62px;height:62px;object-fit:contain;flex:0 0 62px;filter:drop-shadow(0 3px 8px #0008)}.team-name{font:800 13px Montserrat;letter-spacing:.5px}.team-kicker{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}.team-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card:nth-child(3) .team-stat:nth-child(1){order:2}.team-card:nth-child(3) .team-stat:nth-child(2){order:1}.team-card:nth-child(3) .team-stat:nth-child(3){order:3}.team-card:nth-child(3) .team-stat:nth-child(4){order:4}.team-stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:9px;padding:10px}.team-stat strong{display:block;font:800 23px Montserrat;color:var(--white);line-height:1.1}.team-stat span{display:block;color:#aaa;font-size:10px;margin-top:5px;line-height:1.25}.team-card.state-loading .team-stats{opacity:.45}.team-card.state-empty{border-style:dashed}.team-card.state-error{border-color:#8b4545}.team-state{display:inline-block;margin:-6px 0 12px;padding:4px 8px;border-radius:5px;background:#ffffff0d;color:#c8c8c8;font-size:10px;font-weight:700;letter-spacing:.2px}.team-card.state-error .team-state{background:#3a1d1d;color:#ffc0c0}.team-card.state-data .team-state{background:#183326;color:#b5f0ca}.board-empty{color:var(--muted);font-size:12px;margin:13px 2px 0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartbox{min-height:330px}.charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.charthead h3{font:700 14px Montserrat;margin:0}.charthead span{color:var(--muted);font-size:11px}.canvaswrap{height:245px;position:relative}
+    .home-brand{border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer}.home-brand:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:8px}.top-nav{max-width:1440px;margin:auto;padding:0 28px 13px;display:flex;gap:8px;overflow-x:auto}.nav-tab{flex:0 0 auto;background:#171717;border:1px solid #383838;color:#c9c9c9;border-radius:8px;padding:10px 15px;font:600 12px "DM Sans";cursor:pointer;white-space:nowrap}.nav-tab:hover{border-color:var(--gold);color:var(--white)}.nav-tab.active{background:#332a17;border-color:var(--gold);color:var(--gold2)}.page-section[hidden]{display:none!important}@media(max-width:650px){.top-nav{padding:0 16px 12px;gap:6px}.nav-tab{padding:9px 11px;font-size:11px}}
     .notice{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.5}.message{display:none;margin-top:13px;padding:11px 13px;border-radius:8px;font-size:13px}.message.show{display:block}.message.error{background:#3a1d1d;color:#ffc0c0}.message.success{background:#183326;color:#b5f0ca}
     .empty{border:1px dashed #444;border-radius:12px;padding:35px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
     footer{max-width:1440px;margin:auto;padding:0 28px 28px;color:#777;font-size:11px}
@@ -31,10 +32,10 @@
   </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><img class="brand-logo" src="LOGO%20KERBER.jpeg" alt="Logo Kerber Imóveis"><div><strong>KERBER IMÓVEIS</strong><small>INDICADORES COMERCIAIS</small></div></div><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Conectando à base de dados…</span></div></div></header>
+<header><div class="head"><button class="brand home-brand" id="homeNav" type="button" aria-label="Voltar para a visão do dia anterior"><img class="brand-logo" src="LOGO%20KERBER.jpeg" alt="Logo Kerber Imóveis"><div><strong>KERBER IMÓVEIS</strong><small>INDICADORES COMERCIAIS</small></div></button><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Conectando à base de dados…</span></div></div><nav class="top-nav" aria-label="Navegação principal"><button type="button" class="nav-tab active" data-view="visao">Visão do dia</button><button type="button" class="nav-tab" data-view="diario">Lançamento diário</button><button type="button" class="nav-tab" data-view="semanal">Lançamento semanal</button><button type="button" class="nav-tab" data-view="desempenho">Desempenho</button></nav></header>
 <main>
   <section class="intro"><div><div class="eyebrow">Painel de gestão</div><h1>Indicadores comerciais</h1><p>Acompanhe a evolução diária das equipes em um só lugar.</p></div></section>
-  <section class="daily-board" aria-label="Indicadores diários por equipe">
+  <section class="daily-board page-section" id="view-visao" aria-label="Indicadores diários por equipe">
     <div class="board-head"><div><div class="eyebrow" id="boardEyebrow">Visão do dia anterior</div><h2 id="boardTitle">Resultado do dia anterior por equipe</h2></div><div class="field board-date-field"><label for="boardDatePicker">Escolher dia</label><div class="board-date-controls"><button class="board-nav" id="boardPrevDay" type="button" aria-label="Ver dia anterior" title="Dia anterior">‹</button><input class="board-date" id="boardDatePicker" type="date" aria-label="Escolher dia para visualizar"><button class="board-nav" id="boardNextDay" type="button" aria-label="Ver próximo dia" title="Próximo dia">›</button></div></div></div>
     <div class="team-board" id="teamBoard">
       <article class="team-card" style="--team-color:#e53935"><div class="team-top"><img class="team-logo" src="LOGO%20SPARTA.png" alt="Logo Esparta"><div><div class="team-name">CANOAS</div><div class="team-kicker">Esparta</div></div></div><div class="team-stats"><div class="team-stat"><strong>—</strong><span>Pré-Cadastros</span></div><div class="team-stat"><strong>—</strong><span>Mesas Marcadas</span></div><div class="team-stat"><strong>—</strong><span>Fechamentos</span></div><div class="team-stat"><strong>—</strong><span>Assinaturas</span></div></div></article>
@@ -44,7 +45,7 @@
     </div>
     <p class="board-empty" id="boardNotice">Carregando os indicadores do dia anterior.</p>
   </section>
-  <section class="panel entry">
+  <section class="panel entry page-section" id="view-diario">
     <div class="entry-heading"><h2>Lançamento diário</h2><button class="distrato-open" id="openDistratoBtn" type="button">Comunicar distrato</button></div><p class="sub">Informe os números realizados pela equipe na data selecionada. Os valores não são acumulados.</p>
     <div class="distrato-modal" id="distratoModal" hidden>
       <div class="distrato-dialog" role="dialog" aria-modal="true" aria-labelledby="distratoTitle">
@@ -74,7 +75,7 @@
     </form>
     <p class="notice">Para evitar alterações indevidas cada equipe pode ter apenas um lançamento por dia. Em caso de correções, chame o administrador (Gustavo).</p>
   </section>
-  <section class="panel entry weekly-entry">
+  <section class="panel entry weekly-entry page-section" id="view-semanal">
     <h2>Lançamento Semanal</h2>
     <p class="sub">Selecione a equipe e a semana. Os pré-cadastros e percentuais serão calculados automaticamente a partir dos lançamentos diários.</p>
     <form id="weeklyForm">
@@ -94,7 +95,7 @@
     <p class="notice">Cada equipe pode ter apenas um lançamento por semana. Para corrigir um lançamento já salvo, solicite o ajuste ao administrador (Gustavo).</p>
   </section>
 
-  <section>
+  <section class="page-section" id="view-desempenho">
     <div class="toolbar">
       <div><div class="eyebrow">Comparativo</div><h2 style="font:700 17px Montserrat;margin:5px 0 0">Desempenho por equipe</h2></div>
       <div class="field"><label for="fromDate">De</label><input type="date" id="fromDate"></div>
@@ -425,6 +426,17 @@
       btn.disabled=false;btn.textContent='Salvar lançamento semanal';
     }
   });
+  function showPage(view){
+    const allowed=['visao','diario','semanal','desempenho'];
+    if(!allowed.includes(view))view='visao';
+    document.querySelectorAll('.page-section').forEach(section=>{section.hidden=section.id!=='view-'+view});
+    document.querySelectorAll('.nav-tab').forEach(tab=>{const active=tab.dataset.view===view;tab.classList.toggle('active',active);tab.setAttribute('aria-current',active?'page':'false')});
+    if(view==='visao')loadDailyBoard();
+    if(view==='desempenho'&&charts&&Object.keys(charts).length===0)loadData();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('homeNav').addEventListener('click',()=>showPage('visao'));
+  document.querySelectorAll('.nav-tab').forEach(tab=>tab.addEventListener('click',()=>showPage(tab.dataset.view)));
   document.getElementById('refreshBtn').addEventListener('click',loadData);
   document.getElementById('performanceMode').addEventListener('change',loadData);
   document.getElementById('boardDatePicker').addEventListener('change',()=>{boardDateManuallyChanged=true;updateBoardNavigation();loadDailyBoard()});
