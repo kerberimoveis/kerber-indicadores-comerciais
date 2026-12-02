@@ -450,6 +450,7 @@
     return doc;
   }
   function pdfSection(doc,title,y){
+    if(y>185){doc.addPage();y=18;doc.setFillColor(17,17,17);doc.rect(0,0,297,10,'F');doc.setTextColor(227,197,116);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('KERBER IMÓVEIS · RELATÓRIO',14,7);}
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(35,35,35);doc.text(title,14,y);
     return y+4;
   }
@@ -462,7 +463,9 @@
     for(let p=1;p<=count;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(125,125,125);doc.text('Relatório interno · Kerber Imóveis',14,203);doc.text('Página '+p+' de '+count,283,203,{align:'right'});}
   }
   function pdfText(doc,text,x,y,maxWidth=265,lineHeight=5){
-    const lines=doc.splitTextToSize(String(text),maxWidth);doc.text(lines,x,y);return y+lines.length*lineHeight;
+    const lines=doc.splitTextToSize(String(text),maxWidth);
+    if(y+lines.length*lineHeight>195){doc.addPage();y=18;doc.setFillColor(17,17,17);doc.rect(0,0,297,10,'F');doc.setTextColor(227,197,116);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('KERBER IMÓVEIS · RELATÓRIO',14,7);doc.setTextColor(35,35,35);}
+    doc.text(lines,x,y);return y+lines.length*lineHeight;
   }
   async function withPdfButton(button,work){
     const original=button.textContent;button.disabled=true;button.textContent='Gerando PDF…';
