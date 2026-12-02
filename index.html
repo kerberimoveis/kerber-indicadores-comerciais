@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--panel2:#1c1c1c;--line:#303030;--gold:#c9a44c;--gold2:#e3c574;--muted:#a5a5a5;--white:#f7f5ef;--red:#e47777}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292113 0,transparent 45%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
@@ -22,7 +24,7 @@
     .entry{margin-bottom:25px}.entry-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.entry-heading h2{margin:0}.distrato-open{background:#b3262d;border:1px solid #e04a50;color:#fff;border-radius:8px;padding:9px 14px;font:700 12px 'DM Sans';cursor:pointer}.distrato-open:hover{background:#d12e36}.distrato-modal{position:fixed;inset:0;z-index:20;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}.distrato-modal[hidden]{display:none}.distrato-dialog{width:min(100%,440px);background:#171717;border:1px solid #454545;border-radius:14px;padding:22px;box-shadow:0 20px 60px #0009}.distrato-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.distrato-dialog-head h3{font:700 16px Montserrat;margin:0}.distrato-close{background:transparent;border:0;color:#bbb;font-size:24px;cursor:pointer;line-height:1}.distrato-fields{display:grid;gap:13px}.distrato-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.distrato-cancel{background:#292929;border:1px solid #454545;color:#eee;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:600}.distrato-submit{background:#b3262d;border:0;color:#fff;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:800}.distrato-submit:disabled{opacity:.5;cursor:not-allowed}.formgrid{display:grid;grid-template-columns:1.2fr 1.2fr repeat(4,1fr);gap:13px;align-items:end}.field label{display:block;color:#c7c2b5;font-size:11px;font-weight:600;margin-bottom:7px}.field input,.field select{width:100%;background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--white);padding:12px 11px;font:500 13px 'DM Sans';outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.submit{border:0;border-radius:8px;background:linear-gradient(120deg,#b58b35,#e0c16d);color:#17130a;padding:13px 18px;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:14px}.submit:disabled{opacity:.5;cursor:not-allowed}
     .week-picker-wrap{position:relative}.week-picker-wrap #weeklyWeekLabel{width:100%;background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--white);padding:12px 38px 12px 11px;font:500 13px "DM Sans";pointer-events:none}.week-picker-wrap #weeklyWeek{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.week-picker-wrap:after{content:"▦";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:19px;line-height:1;pointer-events:none}.week-picker-wrap:focus-within #weeklyWeekLabel{border-color:var(--gold)}
     .weekly-entry{margin:0 0 25px}.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:end}.weekly-grid input[readonly]{color:var(--gold2);background:#17140e;border-color:#514326}.weekly-grid .field label{min-height:27px;line-height:1.3}
-    .toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar .field{min-width:150px}.toolbar button{background:#242424;border:1px solid #414141;color:var(--white);padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:600}.toolbar button:hover{border-color:var(--gold)}
+    .toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar .field{min-width:150px}.toolbar button{background:#242424;border:1px solid #414141;color:var(--white);padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:600}.toolbar button:hover{border-color:var(--gold)}.pdf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.pdf-button{background:#242424;border:1px solid #514326;color:var(--gold2);padding:11px 15px;border-radius:8px;cursor:pointer;font:700 12px "DM Sans"}.pdf-button.primary{background:linear-gradient(120deg,#b58b35,#e0c16d);border-color:#d4b65e;color:#17130a}.pdf-button:hover{filter:brightness(1.12)}.pdf-button:disabled{opacity:.55;cursor:wait}
     .daily-board{margin:0 0 25px}.board-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.board-head h2{font:700 17px Montserrat;margin:5px 0 0}.board-date-field{min-width:165px}.board-date-controls{display:flex;align-items:center;gap:7px}.board-nav{width:38px;height:39px;display:inline-flex;align-items:center;justify-content:center;background:#171717;border:1px solid #393939;border-radius:8px;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}.board-nav:hover:not(:disabled){background:#292315;border-color:var(--gold)}.board-nav:disabled{opacity:.3;cursor:not-allowed}.board-date{background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:var(--gold2);font:700 12px "DM Sans";padding:10px 11px;cursor:pointer;min-width:145px}.board-date:focus{outline:none;border-color:var(--gold)}.team-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.team-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid #343434;border-radius:14px;padding:17px;min-width:0}.team-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--team-color)}.team-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}.team-logo{width:62px;height:62px;object-fit:contain;flex:0 0 62px;filter:drop-shadow(0 3px 8px #0008)}.team-name{font:800 13px Montserrat;letter-spacing:.5px}.team-kicker{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}.team-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card:nth-child(3) .team-stat:nth-child(1){order:2}.team-card:nth-child(3) .team-stat:nth-child(2){order:1}.team-card:nth-child(3) .team-stat:nth-child(3){order:3}.team-card:nth-child(3) .team-stat:nth-child(4){order:4}.team-stat{background:#ffffff08;border:1px solid #ffffff0d;border-radius:9px;padding:10px}.team-stat strong{display:block;font:800 23px Montserrat;color:var(--white);line-height:1.1}.team-stat span{display:block;color:#aaa;font-size:10px;margin-top:5px;line-height:1.25}.team-card.state-loading .team-stats{opacity:.45}.team-card.state-empty{border-style:dashed}.team-card.state-error{border-color:#8b4545}.team-state{display:inline-block;margin:-6px 0 12px;padding:4px 8px;border-radius:5px;background:#ffffff0d;color:#c8c8c8;font-size:10px;font-weight:700;letter-spacing:.2px}.team-card.state-error .team-state{background:#3a1d1d;color:#ffc0c0}.team-card.state-data .team-state{background:#183326;color:#b5f0ca}.board-empty{color:var(--muted);font-size:12px;margin:13px 2px 0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartbox{min-height:330px}.charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.charthead h3{font:700 14px Montserrat;margin:0}.charthead span{color:var(--muted);font-size:11px}.canvaswrap{height:245px;position:relative}
     .home-brand{border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer;flex:0 0 auto}.home-brand:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:8px}.top-nav{flex:1 1 auto;min-width:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:thin}.nav-tab{flex:0 0 auto;background:#171717;border:1px solid #383838;color:#c9c9c9;border-radius:8px;padding:10px 15px;font:600 12px "DM Sans";cursor:pointer;white-space:nowrap}.nav-tab:hover{border-color:var(--gold);color:var(--white)}.nav-tab.active{background:#332a17;border-color:var(--gold);color:var(--gold2)}.page-section[hidden]{display:none!important}@media(max-width:900px){.head{gap:12px}.top-nav{gap:6px}.nav-tab{padding:9px 11px;font-size:11px}.status{display:none}}@media(max-width:650px){.head{padding-left:16px;padding-right:16px;gap:12px}.brand-logo{width:42px;height:42px}.brand strong{font-size:12px}.brand small{font-size:9px;letter-spacing:1px}.top-nav{gap:6px}.nav-tab{padding:9px 10px;font-size:10px}}
     .notice{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.5}.message{display:none;margin-top:13px;padding:11px 13px;border-radius:8px;font-size:13px}.message.show{display:block}.message.error{background:#3a1d1d;color:#ffc0c0}.message.success{background:#183326;color:#b5f0ca}
@@ -103,6 +105,12 @@
       <div class="field"><label for="performanceMode">Visualização</label><select id="performanceMode"><option value="daily">Diário</option><option value="weekly">Semanal</option></select></div>
       <button id="refreshBtn" type="button">Atualizar gráficos</button>
     </div>
+    <div class="pdf-actions" aria-label="Gerar relatórios em PDF">
+      <button class="pdf-button primary" id="dailyPdfBtn" type="button">Gerar resumo diário (PDF)</button>
+      <button class="pdf-button primary" id="weeklyPdfBtn" type="button">Gerar resumo semanal (PDF)</button>
+      <button class="pdf-button" id="exportPdfBtn" type="button">Exportar dados selecionados (PDF)</button>
+    </div>
+    <p class="notice" id="pdfNotice" aria-live="polite">Os resumos seguem os mesmos indicadores e informações dos relatórios enviados por e-mail.</p>
     <div class="charts" id="charts">
       <article class="panel chartbox"><div class="charthead"><h3>Pré-Cadastros</h3><span>Por dia · por equipe</span></div><div class="canvaswrap"><canvas id="preChart"></canvas></div></article>
       <article class="panel chartbox"><div class="charthead"><h3>Mesas Marcadas</h3><span>Por dia · por equipe</span></div><div class="canvaswrap"><canvas id="mesasChart"></canvas></div></article>
@@ -426,6 +434,130 @@
       btn.disabled=false;btn.textContent='Salvar lançamento semanal';
     }
   });
+
+  function pdfDate(value){if(!value)return '—';const [y,m,d]=value.split('-');return d+'/'+m+'/'+y}
+  function pdfNumber(value){return Number(value||0).toLocaleString('pt-BR')}
+  function pdfPercent(n,d){return d>0?(n/d*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—'}
+  function pdfFileName(prefix,from,to){return prefix+'-'+from+(to?'-'+to:'')+'.pdf'}
+  function createKerberPdf(title,subtitle){
+    if(!window.jspdf||!window.jspdf.jsPDF)throw new Error('A biblioteca de PDF não carregou. Atualize a página e tente novamente.');
+    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    doc.setFillColor(17,17,17);doc.rect(0,0,297,34,'F');
+    doc.setTextColor(227,197,116);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('KERBER IMÓVEIS',14,11);
+    doc.setTextColor(255,255,255);doc.setFontSize(19);doc.text(title,14,21);
+    doc.setTextColor(227,197,116);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(subtitle,14,28);
+    doc.setTextColor(35,35,35);
+    return doc;
+  }
+  function pdfSection(doc,title,y){
+    doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(35,35,35);doc.text(title,14,y);
+    return y+4;
+  }
+  function pdfTable(doc,head,body,y,opts={}){
+    doc.autoTable({startY:y,head:[head],body,theme:'grid',margin:{left:14,right:14},styles:{font:'helvetica',fontSize:8,cellPadding:2.5,textColor:[40,40,40],lineColor:[225,220,210]},headStyles:{fillColor:[246,241,230],textColor:[45,40,30],fontStyle:'bold'},alternateRowStyles:{fillColor:[250,249,246]},...opts});
+    return doc.lastAutoTable.finalY+9;
+  }
+  function pdfFooter(doc){
+    const count=doc.getNumberOfPages();
+    for(let p=1;p<=count;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(125,125,125);doc.text('Relatório interno · Kerber Imóveis',14,203);doc.text('Página '+p+' de '+count,283,203,{align:'right'});}
+  }
+  function pdfText(doc,text,x,y,maxWidth=265,lineHeight=5){
+    const lines=doc.splitTextToSize(String(text),maxWidth);doc.text(lines,x,y);return y+lines.length*lineHeight;
+  }
+  async function withPdfButton(button,work){
+    const original=button.textContent;button.disabled=true;button.textContent='Gerando PDF…';
+    const notice=document.getElementById('pdfNotice');
+    try{await work();notice.textContent='PDF gerado com sucesso.';notice.style.color='#b5f0ca';}
+    catch(error){notice.textContent='Não foi possível gerar o PDF: '+(error.message||'erro desconhecido');notice.style.color='#ffc0c0';}
+    finally{button.disabled=false;button.textContent=original;}
+  }
+  async function generateDailySummaryPdf(){
+    const date=addDaysISO(todayISO,-1);
+    const [indicators,distratos]=await Promise.all([
+      queryWithRetry(()=>db.from('indicadores_diarios').select('equipe,data,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').eq('data',date)),
+      queryWithRetry(()=>db.from('distratos').select('nome,equipe,data').eq('data',date).order('equipe',{ascending:true}).order('nome',{ascending:true}))
+    ]);
+    const rows=TEAMS.map(equipe=>{const r=indicators.find(x=>x.equipe===equipe);return {equipe,lancou:!!r,pre:Number(r?.pre_cadastros||0),mesas:Number(r?.mesas_marcadas||0),fechamentos:Number(r?.fechamentos||0),assinaturas:Number(r?.assinaturas||0)}});
+    const totals=rows.reduce((a,r)=>({pre:a.pre+r.pre,mesas:a.mesas+r.mesas,fechamentos:a.fechamentos+r.fechamentos,assinaturas:a.assinaturas+r.assinaturas}),{pre:0,mesas:0,fechamentos:0,assinaturas:0});
+    const doc=createKerberPdf('Relatório diário',pdfDate(date));
+    let y=pdfSection(doc,'Indicadores gerais',43);
+    y=pdfTable(doc,['Pré-Cadastros','Mesas Marcadas','Fechamentos','Assinaturas'],[[pdfNumber(totals.pre),pdfNumber(totals.mesas),pdfNumber(totals.fechamentos),pdfNumber(totals.assinaturas)]],y);
+    y=pdfSection(doc,'Resultados por equipe',y);
+    y=pdfTable(doc,['Equipe','Status','Pré-Cadastros','Mesas','Fechamentos','Assinaturas'],rows.map(r=>[r.equipe,r.lancou?'Lançamento recebido':'SEM LANÇAMENTO',pdfNumber(r.pre),pdfNumber(r.mesas),pdfNumber(r.fechamentos),pdfNumber(r.assinaturas)]),y);
+    y=pdfSection(doc,'Distratos do dia ('+distratos.length+')',y);
+    if(distratos.length)y=pdfTable(doc,['Equipe','Cliente'],distratos.map(r=>[r.equipe||'Equipe não informada',r.nome]),y);
+    else y=pdfText(doc,'Nenhum distrato registrado nesta data.',14,y+2);
+    y=pdfSection(doc,'Equipes sem lançamento',y);
+    pdfText(doc,rows.filter(r=>!r.lancou).map(r=>r.equipe).join(', ')||'Todas as equipes realizaram lançamento.',14,y+2);
+    pdfFooter(doc);doc.save(pdfFileName('kerber-relatorio-diario',date));
+  }
+  async function generateWeeklySummaryPdf(){
+    const currentMonday=weekStartISO(todayISO);
+    const startDate=addDaysISO(currentMonday,-7),endDate=addDaysISO(startDate,6);
+    const [daily,weekly,distratos]=await Promise.all([
+      queryWithRetry(()=>db.from('indicadores_diarios').select('equipe,data,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').gte('data',startDate).lte('data',endDate).order('data',{ascending:true})),
+      queryWithRetry(()=>db.from('indicadores_semanais').select('equipe,semana_inicio,aprovados_compra,aprovado_sem_condicao,reprovados').eq('semana_inicio',startDate)),
+      queryWithRetry(()=>db.from('distratos').select('nome,equipe,data').gte('data',startDate).lte('data',endDate).order('equipe',{ascending:true}).order('nome',{ascending:true}))
+    ]);
+    const rows=TEAMS.map(equipe=>{
+      const team=daily.filter(r=>r.equipe===equipe),week=weekly.find(r=>r.equipe===equipe);
+      const sum=k=>team.reduce((s,r)=>s+Number(r[k]||0),0);
+      const pre=sum('pre_cadastros'),mesas=sum('mesas_marcadas'),fech=sum('fechamentos'),assin=sum('assinaturas');
+      return {equipe,dias:new Set(team.map(r=>r.data)).size,pre,mesas,fech,assin,aprovados:Number(week?.aprovados_compra||0),semCond:Number(week?.aprovado_sem_condicao||0),reprovados:Number(week?.reprovados||0),temSemanal:!!week,comparecimento:pdfPercent(fech,mesas),fechamento:pdfPercent(assin,fech)};
+    });
+    const totals=rows.reduce((a,r)=>({pre:a.pre+r.pre,mesas:a.mesas+r.mesas,fech:a.fech+r.fech,assin:a.assin+r.assin,aprovados:a.aprovados+r.aprovados,semCond:a.semCond+r.semCond,reprovados:a.reprovados+r.reprovados}),{pre:0,mesas:0,fech:0,assin:0,aprovados:0,semCond:0,reprovados:0});
+    const doc=createKerberPdf('Relatório semanal',pdfDate(startDate)+' a '+pdfDate(endDate)+' · encerrada domingo às 23h59');
+    let y=pdfSection(doc,'Resumo geral da semana',43);
+    y=pdfTable(doc,['Pré-Cadastros','Mesas','Fechamentos','Assinaturas','Comparecimento em mesa','Fechamento em mesa'],[[pdfNumber(totals.pre),pdfNumber(totals.mesas),pdfNumber(totals.fech),pdfNumber(totals.assin),pdfPercent(totals.fech,totals.mesas),pdfPercent(totals.assin,totals.fech)]],y);
+    y=pdfSection(doc,'Desempenho diário acumulado por equipe',y);
+    y=pdfTable(doc,['Equipe','Dias lançados','Pré-Cad.','Mesas','Fech.','Assin.','Comparec.','Fech. mesa'],rows.map(r=>[r.equipe,r.dias+'/7',pdfNumber(r.pre),pdfNumber(r.mesas),pdfNumber(r.fech),pdfNumber(r.assin),r.comparecimento,r.fechamento]),y,{styles:{fontSize:7}});
+    y=pdfSection(doc,'Indicadores semanais por equipe',y);
+    y=pdfTable(doc,['Equipe','Aprovados Compra','Aprovado sem Condição','Reprovados','Status'],rows.map(r=>[r.equipe,pdfNumber(r.aprovados),pdfNumber(r.semCond),pdfNumber(r.reprovados),r.temSemanal?'Lançado':'Sem lançamento']),y);
+    y=pdfSection(doc,'Destaques da semana',y);
+    const highlightKeys=[['Pré-Cadastros','pre'],['Mesas Marcadas','mesas'],['Fechamentos','fech'],['Assinaturas','assin'],['Aprovados Compra','aprovados']];
+    const highlights=highlightKeys.map(([label,key])=>{const high=Math.max(...rows.map(r=>r[key]));const winners=high>0?rows.filter(r=>r[key]===high).map(r=>r.equipe):[];return winners.length?label+': '+winners.join(', ')+' ('+pdfNumber(high)+')':null}).filter(Boolean);
+    y=pdfText(doc,highlights.join(' · ')||'Sem resultados para destacar nesta semana.',14,y+2);
+    y=pdfSection(doc,'Distratos ('+distratos.length+')',y+2);
+    if(distratos.length)y=pdfTable(doc,['Equipe','Cliente','Data'],distratos.map(r=>[r.equipe||'Equipe não informada',r.nome,pdfDate(r.data)]),y);
+    else y=pdfText(doc,'Nenhum distrato registrado no período.',14,y+2);
+    y=pdfSection(doc,'Lançamentos pendentes',y);
+    for(const equipe of TEAMS){const missing=[];for(let day=startDate;day<=endDate;day=addDaysISO(day,1)){if(!daily.some(r=>r.equipe===equipe&&r.data===day))missing.push(pdfDate(day));}y=pdfText(doc,equipe+': '+(missing.join(', ')||'Nenhum dia pendente.'),14,y+2);}
+    const noWeekly=rows.filter(r=>!r.temSemanal).map(r=>r.equipe);
+    pdfText(doc,'Sem lançamento semanal: '+(noWeekly.join(', ')||'Nenhuma.'),14,y+2);
+    pdfFooter(doc);doc.save(pdfFileName('kerber-relatorio-semanal',startDate,endDate));
+  }
+  async function exportSelectedDataPdf(){
+    const from=document.getElementById('fromDate').value,to=document.getElementById('toDate').value,mode=document.getElementById('performanceMode').value;
+    if(!from||!to||from>to||to>todayISO)throw new Error('Selecione um intervalo válido, até a data de hoje.');
+    const doc=createKerberPdf('Exportação de dados',pdfDate(from)+' a '+pdfDate(to)+' · '+(mode==='weekly'?'Visualização semanal':'Visualização diária'));
+    let y=pdfSection(doc,'Dados selecionados',43);
+    if(mode==='daily'){
+      const rows=await queryWithRetry(()=>db.from('indicadores_diarios').select('data,equipe,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').gte('data',from).lte('data',to).order('data',{ascending:true}).order('equipe',{ascending:true}));
+      y=pdfTable(doc,['Data','Equipe','Pré-Cadastros','Mesas Marcadas','Fechamentos','Assinaturas'],rows.map(r=>[pdfDate(r.data),r.equipe,pdfNumber(r.pre_cadastros),pdfNumber(r.mesas_marcadas),pdfNumber(r.fechamentos),pdfNumber(r.assinaturas)]),y);
+      if(!rows.length)pdfText(doc,'Nenhum lançamento encontrado no período.',14,y);
+    }else{
+      const firstWeek=weekStartISO(from),lastWeek=weekStartISO(to);
+      const dailyEnd=[addDaysISO(lastWeek,6),todayISO].sort()[0];
+      const [daily,weekly]=await Promise.all([
+        queryWithRetry(()=>db.from('indicadores_diarios').select('data,equipe,pre_cadastros,mesas_marcadas,fechamentos,assinaturas').gte('data',firstWeek).lte('data',dailyEnd).order('data',{ascending:true})),
+        queryWithRetry(()=>db.from('indicadores_semanais').select('semana_inicio,equipe,aprovados_compra,aprovado_sem_condicao,reprovados').gte('semana_inicio',firstWeek).lte('semana_inicio',lastWeek).order('semana_inicio',{ascending:true}))
+      ]);
+      const body=[];
+      for(let week=firstWeek;week<=lastWeek;week=addDaysISO(week,7)){
+        for(const equipe of TEAMS){
+          const d=daily.filter(r=>r.equipe===equipe&&r.data>=week&&r.data<=([addDaysISO(week,6),todayISO].sort()[0]));
+          const w=weekly.find(r=>r.equipe===equipe&&r.semana_inicio===week);
+          const sum=k=>d.reduce((s,r)=>s+Number(r[k]||0),0);
+          const pre=sum('pre_cadastros'),mesas=sum('mesas_marcadas'),fech=sum('fechamentos'),assin=sum('assinaturas');
+          body.push([pdfDate(week),equipe,pdfNumber(pre),pdfNumber(w?.aprovados_compra),pdfNumber(w?.aprovado_sem_condicao),pdfNumber(w?.reprovados),pdfPercent(fech,mesas),pdfPercent(assin,fech)]);
+        }
+      }
+      y=pdfTable(doc,['Semana início','Equipe','Pré-Cad.','Aprov. compra','Aprov. s/cond.','Reprov.','Comparec.','Fech. mesa'],body,y,{styles:{fontSize:7}});
+      if(!body.length)pdfText(doc,'Nenhum lançamento encontrado no período.',14,y);
+    }
+    pdfFooter(doc);doc.save(pdfFileName('kerber-dados-'+mode,from,to));
+  }
+
   function showPage(view){
     const allowed=['visao','diario','semanal','desempenho'];
     if(!allowed.includes(view))view='visao';
@@ -438,6 +570,9 @@
   document.getElementById('homeNav').addEventListener('click',()=>showPage('visao'));
   document.querySelectorAll('.nav-tab').forEach(tab=>tab.addEventListener('click',()=>showPage(tab.dataset.view)));
   document.getElementById('refreshBtn').addEventListener('click',loadData);
+  document.getElementById('dailyPdfBtn').addEventListener('click',()=>withPdfButton(document.getElementById('dailyPdfBtn'),async()=>{if(!db)throw new Error('Supabase indisponível.');await generateDailySummaryPdf()}));
+  document.getElementById('weeklyPdfBtn').addEventListener('click',()=>withPdfButton(document.getElementById('weeklyPdfBtn'),async()=>{if(!db)throw new Error('Supabase indisponível.');await generateWeeklySummaryPdf()}));
+  document.getElementById('exportPdfBtn').addEventListener('click',()=>withPdfButton(document.getElementById('exportPdfBtn'),async()=>{if(!db)throw new Error('Supabase indisponível.');await exportSelectedDataPdf()}));
   document.getElementById('performanceMode').addEventListener('change',loadData);
   document.getElementById('boardDatePicker').addEventListener('change',()=>{boardDateManuallyChanged=true;updateBoardNavigation();loadDailyBoard()});
   document.getElementById('boardPrevDay').addEventListener('click',()=>changeBoardDate(-1));
