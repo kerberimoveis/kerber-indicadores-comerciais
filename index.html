@@ -103,7 +103,6 @@
       <div class="field"><label for="fromDate">De</label><input type="date" id="fromDate"></div>
       <div class="field"><label for="toDate">Até</label><input type="date" id="toDate"></div>
       <div class="field"><label for="performanceMode">Visualização</label><select id="performanceMode"><option value="daily">Diário</option><option value="weekly">Semanal</option></select></div>
-      <button id="refreshBtn" type="button">Atualizar gráficos</button>
     </div>
     <div class="pdf-actions" aria-label="Gerar relatórios em PDF">
       <button class="pdf-button primary" id="dailyPdfBtn" type="button">Gerar resumo diário (PDF)</button>
@@ -342,8 +341,6 @@
     }
   }
   async function loadData(){
-    const button=document.getElementById('refreshBtn');
-    button.disabled=true;
     try{
       if(!db) throw new Error('Supabase indisponível. Verifique a conexão com o banco.');
       if(typeof window.Chart!=='function') throw new Error('A biblioteca Chart.js não foi carregada. Verifique sua conexão e recarregue a página.');
@@ -357,7 +354,7 @@
         renderCharts(rows||[],from,to);
       }
     }catch(error){document.getElementById('chartNotice').textContent='Não foi possível carregar os gráficos: '+(error.message||'erro desconhecido')}
-    finally{button.disabled=false;await loadDailyBoard()}
+    finally{await loadDailyBoard()}
   }
   document.getElementById('entryForm').addEventListener('submit',async e=>{
     e.preventDefault();
@@ -589,7 +586,13 @@
   }
   document.getElementById('homeNav').addEventListener('click',()=>showPage('visao'));
   document.querySelectorAll('.nav-tab').forEach(tab=>tab.addEventListener('click',()=>showPage(tab.dataset.view)));
-  document.getElementById('refreshBtn').addEventListener('click',loadData);
+  let chartReloadTimer=null;
+  function scheduleChartReload(){
+    clearTimeout(chartReloadTimer);
+    chartReloadTimer=setTimeout(()=>loadData(),250);
+  }
+  document.getElementById('fromDate').addEventListener('change',scheduleChartReload);
+  document.getElementById('toDate').addEventListener('change',scheduleChartReload);
   let pendingPdfType=null;
   const pdfPeriodModal=document.getElementById('pdfPeriodModal');
   function openPdfPeriodPicker(type){
@@ -627,7 +630,7 @@
     });
   });
   document.getElementById('exportPdfBtn').addEventListener('click',()=>withPdfButton(document.getElementById('exportPdfBtn'),async()=>{if(!db)throw new Error('Supabase indisponível.');await exportSelectedDataPdf()}));
-  document.getElementById('performanceMode').addEventListener('change',loadData);
+  document.getElementById('performanceMode').addEventListener('change',scheduleChartReload);
   document.getElementById('boardDatePicker').addEventListener('change',()=>{boardDateManuallyChanged=true;updateBoardNavigation();loadDailyBoard()});
   document.getElementById('boardPrevDay').addEventListener('click',()=>changeBoardDate(-1));
   document.getElementById('boardNextDay').addEventListener('click',()=>changeBoardDate(1));
