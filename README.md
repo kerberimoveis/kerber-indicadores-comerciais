@@ -126,7 +126,7 @@ As funções utilizam os Secrets configurados no Supabase para acessar o banco d
 
 Os destinatários dos e-mails são definidos na configuração da função/Secret correspondente. As credenciais SMTP, `SUPABASE_SERVICE_ROLE_KEY` e `CRON_SECRET` devem permanecer exclusivamente nos Secrets do Supabase.
 
-**Nunca coloque senhas, tokens, `service_role` ou outros segredos no `index.html), no GitHub ou em qualquer código executado no navegador.**
+**Nunca coloque senhas, tokens, `service_role` ou outros segredos no `index.html`, no GitHub ou em qualquer código executado no navegador.**
 
 ## Correções de lançamentos
 
@@ -208,7 +208,7 @@ Após um commit na branch `main`, aguarde a conclusão da publicação. Se a ver
 
 O dashboard foi desenvolvido para uso sem login. Por esse motivo, as operações permitidas pela chave pública do Supabase são acessíveis sem autenticação.
 
-Atualmente, as tabelas de indicadores diários, indicadores semanais e distratos possuem **RLS habilitado**. As roles `anon` e `authenticated` têm permissões de tabela limitadas a `SELECT` e `INSERT`; as policies validam os dados permitidos para inserção. Não há permissões de tabela para `UPDATE`, `DELETE`, `TRUNCATE`, `TRIGGER` ou `REFERENCES) para essas roles.
+Atualmente, as tabelas de indicadores diários, indicadores semanais e distratos possuem **RLS habilitado**. As roles `anon` e `authenticated` têm permissões de tabela limitadas a `SELECT` e `INSERT`; as policies validam os dados permitidos para inserção. Não há permissões de tabela para `UPDATE`, `DELETE`, `TRUNCATE`, `TRIGGER` ou `REFERENCES` para essas roles.
 
 **Atenção à privacidade:** como a leitura pública está habilitada nas três tabelas, os dados dos indicadores e também os nomes registrados em distratos podem ser consultados por meio da API pública do Supabase. O endereço do dashboard não funciona como controle de identidade. Compartilhe-o somente com quem deve utilizar o sistema e não registre informações além das necessárias.
 
