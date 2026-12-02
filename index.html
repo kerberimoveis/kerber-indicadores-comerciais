@@ -586,10 +586,8 @@
   }
   document.getElementById('homeNav').addEventListener('click',()=>showPage('visao'));
   document.querySelectorAll('.nav-tab').forEach(tab=>tab.addEventListener('click',()=>showPage(tab.dataset.view)));
-  let chartReloadTimer=null;
   function scheduleChartReload(){
-    clearTimeout(chartReloadTimer);
-    chartReloadTimer=setTimeout(()=>loadData(),250);
+    loadData();
   }
   document.getElementById('fromDate').addEventListener('change',scheduleChartReload);
   document.getElementById('toDate').addEventListener('change',scheduleChartReload);
