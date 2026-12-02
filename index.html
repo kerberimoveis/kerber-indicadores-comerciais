@@ -45,7 +45,7 @@
     </div>
     <p class="board-empty" id="boardNotice">Carregando os indicadores do dia anterior.</p>
   </section>
-  <section class="panel entry page-section" id="view-diario">
+  <section class="panel entry page-section" id="view-diario" hidden>
     <div class="entry-heading"><h2>Lançamento diário</h2><button class="distrato-open" id="openDistratoBtn" type="button">Comunicar distrato</button></div><p class="sub">Informe os números realizados pela equipe na data selecionada. Os valores não são acumulados.</p>
     <div class="distrato-modal" id="distratoModal" hidden>
       <div class="distrato-dialog" role="dialog" aria-modal="true" aria-labelledby="distratoTitle">
@@ -75,7 +75,7 @@
     </form>
     <p class="notice">Para evitar alterações indevidas cada equipe pode ter apenas um lançamento por dia. Em caso de correções, chame o administrador (Gustavo).</p>
   </section>
-  <section class="panel entry weekly-entry page-section" id="view-semanal">
+  <section class="panel entry weekly-entry page-section" id="view-semanal" hidden>
     <h2>Lançamento Semanal</h2>
     <p class="sub">Selecione a equipe e a semana. Os pré-cadastros e percentuais serão calculados automaticamente a partir dos lançamentos diários.</p>
     <form id="weeklyForm">
@@ -95,7 +95,7 @@
     <p class="notice">Cada equipe pode ter apenas um lançamento por semana. Para corrigir um lançamento já salvo, solicite o ajuste ao administrador (Gustavo).</p>
   </section>
 
-  <section class="page-section" id="view-desempenho">
+  <section class="page-section" id="view-desempenho" hidden>
     <div class="toolbar">
       <div><div class="eyebrow">Comparativo</div><h2 style="font:700 17px Montserrat;margin:5px 0 0">Desempenho por equipe</h2></div>
       <div class="field"><label for="fromDate">De</label><input type="date" id="fromDate"></div>
